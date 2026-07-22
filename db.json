@@ -1,0 +1,1344 @@
+{
+  "users": [
+    {
+      "id": "user_1",
+      "fullName": "John Developer",
+      "username": "johndeveloper",
+      "email": "john@example.com",
+      "mobile": "+1-555-0101",
+      "companyName": "TechCorp Inc.",
+      "role": "user",
+      "password": "hashed_password_123",
+      "avatar": null,
+      "bio": "Full-stack developer passionate about building great software.",
+      "website": "https://johndeveloper.com",
+      "location": "San Francisco, CA",
+      "joinedAt": "2025-01-15T10:00:00Z",
+      "lastLoginAt": "2026-07-10T09:30:00Z",
+      "isActive": true,
+      "isSuspended": false,
+      "loginAttempts": 0,
+      "preferences": {
+        "theme": "dark",
+        "language": "en",
+        "notifications": true,
+        "emailNotifications": true
+      }
+    },
+    {
+      "id": "user_2",
+      "fullName": "Sarah Designer",
+      "username": "sarahdesigner",
+      "email": "sarah@example.com",
+      "mobile": "+1-555-0102",
+      "companyName": "DesignStudio",
+      "role": "user",
+      "password": "hashed_password_456",
+      "avatar": null,
+      "bio": "UI/UX designer who loves creating beautiful interfaces.",
+      "website": "https://sarahdesigner.com",
+      "location": "New York, NY",
+      "joinedAt": "2025-02-20T10:00:00Z",
+      "lastLoginAt": "2026-07-09T14:20:00Z",
+      "isActive": true,
+      "isSuspended": false,
+      "loginAttempts": 0,
+      "preferences": {
+        "theme": "light",
+        "language": "en",
+        "notifications": true,
+        "emailNotifications": false
+      }
+    },
+    {
+      "id": "user_3",
+      "fullName": "Mike Backend",
+      "username": "mikebackend",
+      "email": "mike@example.com",
+      "mobile": "+1-555-0103",
+      "companyName": null,
+      "role": "user",
+      "password": "hashed_password_789",
+      "avatar": null,
+      "bio": "Backend engineer specializing in distributed systems.",
+      "website": null,
+      "location": "Austin, TX",
+      "joinedAt": "2025-03-10T10:00:00Z",
+      "lastLoginAt": "2026-07-08T16:45:00Z",
+      "isActive": true,
+      "isSuspended": false,
+      "loginAttempts": 0,
+      "preferences": {
+        "theme": "dark",
+        "language": "en",
+        "notifications": false,
+        "emailNotifications": true
+      }
+    },
+    {
+      "id": "AZlJ13nKKGs",
+      "fullName": "Bhanu teja ",
+      "username": "Vanamala",
+      "email": "vanamalabhanuteja@gmail.com",
+      "mobile": "9182849656",
+      "companyName": "tcs",
+      "role": "user",
+      "password": "hashed_5d92aae0_10",
+      "avatar": {},
+      "bio": "",
+      "website": "",
+      "location": "",
+      "joinedAt": "2026-07-12T10:53:24.722Z",
+      "lastLoginAt": "2026-07-12T10:53:29.099Z",
+      "isActive": true,
+      "isSuspended": false,
+      "loginAttempts": 0,
+      "preferences": {
+        "theme": "dark",
+        "language": "en",
+        "notifications": true,
+        "emailNotifications": true
+      }
+    },
+    {
+      "id": "Cc0mpXbMbGw",
+      "fullName": "Praveen",
+      "username": "Praveen_vallepu09",
+      "email": "vallepupraveen09@gmail.com",
+      "mobile": "8341057579",
+      "companyName": "Prathima",
+      "role": "user",
+      "password": "hashed_28edb6d8_11",
+      "avatar": {},
+      "bio": "good at java full stack",
+      "website": "",
+      "location": "india",
+      "joinedAt": "2026-07-12T17:43:57.253Z",
+      "lastLoginAt": "2026-07-22T10:44:50.112Z",
+      "isActive": true,
+      "isSuspended": false,
+      "loginAttempts": 0,
+      "preferences": {
+        "theme": "dark",
+        "language": "en",
+        "notifications": true,
+        "emailNotifications": true
+      }
+    }
+  ],
+  "admins": [
+    {
+      "id": "admin_1",
+      "fullName": "praveen vallepu",
+      "username": "Praveen",
+      "email": "vallepupraveen09@gmail.com",
+      "password": "admin123",
+      "avatar": null,
+      "role": "superadmin",
+      "permissions": [
+        "read",
+        "write",
+        "delete",
+        "manage_users",
+        "manage_settings",
+        "view_analytics"
+      ],
+      "joinedAt": "2024-01-01T00:00:00Z",
+      "lastLoginAt": "2026-07-21T18:39:07.452Z",
+      "isActive": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_1",
+      "userId": "user_1",
+      "title": "E-Commerce Platform",
+      "description": "A full-stack e-commerce website with product management, cart, and checkout.",
+      "prompt": "Build a full-stack e-commerce website with React, Node.js, and MongoDB",
+      "status": "completed",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Tailwind CSS",
+        "JWT Auth"
+      ],
+      "files": [
+        {
+          "id": "file_1",
+          "name": "App.tsx",
+          "path": "src/App.tsx",
+          "language": "typescriptreact",
+          "content": "import React from 'react';\nimport { BrowserRouter } from 'react-router-dom';\nimport Router from './Router';\n\nfunction App() {\n  return (\n    <BrowserRouter>\n      <Router />\n    </BrowserRouter>\n  );\n}\n\nexport default App;",
+          "size": 180,
+          "type": "component"
+        },
+        {
+          "id": "file_2",
+          "name": "server.js",
+          "path": "backend/server.js",
+          "language": "javascript",
+          "content": "const express = require('express');\nconst mongoose = require('mongoose');\nconst cors = require('cors');\n\nconst app = express();\napp.use(cors());\napp.use(express.json());\n\nmongoose.connect(process.env.MONGODB_URI);\n\napp.listen(5000, () => console.log('Server running on port 5000'));",
+          "size": 300,
+          "type": "api"
+        }
+      ],
+      "tags": [
+        "ecommerce",
+        "fullstack",
+        "react",
+        "nodejs"
+      ],
+      "isFavorite": true,
+      "isPublic": false,
+      "createdAt": "2026-06-01T10:00:00Z",
+      "updatedAt": "2026-06-01T10:30:00Z",
+      "downloadCount": 3,
+      "views": 15
+    },
+    {
+      "id": "proj_2",
+      "userId": "user_1",
+      "title": "Task Management App",
+      "description": "A Kanban-style task management app with drag-and-drop support.",
+      "prompt": "Build a task management app with drag-and-drop functionality using React",
+      "status": "completed",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js"
+      ],
+      "files": [],
+      "tags": [
+        "productivity",
+        "kanban",
+        "react"
+      ],
+      "isFavorite": false,
+      "isPublic": true,
+      "createdAt": "2026-06-15T10:00:00Z",
+      "updatedAt": "2026-06-15T11:00:00Z",
+      "downloadCount": 1,
+      "views": 8
+    },
+    {
+      "id": "proj_3",
+      "userId": "user_2",
+      "title": "Portfolio Website",
+      "description": "A beautiful developer portfolio with animations.",
+      "prompt": "Generate a portfolio website with React and Framer Motion animations",
+      "status": "completed",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "files": [],
+      "tags": [
+        "portfolio",
+        "animations",
+        "react"
+      ],
+      "isFavorite": true,
+      "isPublic": true,
+      "createdAt": "2026-07-01T10:00:00Z",
+      "updatedAt": "2026-07-01T10:15:00Z",
+      "downloadCount": 5,
+      "views": 22
+    },
+    {
+      "id": "DAQY81L30OI",
+      "userId": "Cc0mpXbMbGw",
+      "title": "Social Platform",
+      "description": "Generated from prompt: \"Create a REST API for a social media platform with JWT authentication\"",
+      "prompt": "Create a REST API for a social media platform with JWT authentication",
+      "status": "completed",
+      "stack": [
+        "Node.js",
+        "Express.js",
+        "JWT Auth"
+      ],
+      "files": [
+        {
+          "id": "mri5r4gqtt5vevkibj",
+          "name": "server.js",
+          "path": "server/server.js",
+          "language": "javascript",
+          "size": 1200,
+          "type": "api",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gq86sr7290zlq",
+          "name": "routes.js",
+          "path": "server/routes.js",
+          "language": "javascript",
+          "size": 900,
+          "type": "api",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gq60k6ajzpa0u",
+          "name": "authMiddleware.js",
+          "path": "server/middleware/authMiddleware.js",
+          "language": "javascript",
+          "size": 500,
+          "type": "utility",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gq5u9x6qt0bjx",
+          "name": "App.test.jsx",
+          "path": "src/__tests__/App.test.jsx",
+          "language": "javascriptreact",
+          "size": 500,
+          "type": "test",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gqjhpdg8u29c",
+          "name": "Dockerfile",
+          "path": "Dockerfile",
+          "language": "plaintext",
+          "size": 300,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gqc15joqpotfu",
+          "name": "docker-compose.yml",
+          "path": "docker-compose.yml",
+          "language": "yaml",
+          "size": 400,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gqjkrp0j6puqq",
+          "name": ".env.example",
+          "path": ".env.example",
+          "language": "plaintext",
+          "size": 200,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri5r4gqe4qn83igcb4",
+          "name": "README.md",
+          "path": "README.md",
+          "language": "markdown",
+          "size": 1500,
+          "type": "documentation",
+          "content": ""
+        }
+      ],
+      "tags": [
+        "node.js",
+        "express.js",
+        "jwt-auth"
+      ],
+      "isFavorite": false,
+      "isPublic": false,
+      "createdAt": "2026-07-12T18:59:49.518Z",
+      "updatedAt": "2026-07-12T18:59:49.518Z",
+      "downloadCount": 0,
+      "views": 0
+    },
+    {
+      "id": "3O2W63A2U-M",
+      "userId": "Cc0mpXbMbGw",
+      "title": "Analytics Dashboard",
+      "description": "Generated from prompt: \"Generate a dashboard with analytics charts using React and Tailwind CSS\"",
+      "prompt": "Generate a dashboard with analytics charts using React and Tailwind CSS",
+      "status": "completed",
+      "stack": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "files": [
+        {
+          "id": "mri69qxb10k9rvjwh3",
+          "name": "App.jsx",
+          "path": "src/App.jsx",
+          "language": "javascriptreact",
+          "size": 800,
+          "type": "component",
+          "content": ""
+        },
+        {
+          "id": "mri69qxbfc8uyae4zxa",
+          "name": "main.jsx",
+          "path": "src/main.jsx",
+          "language": "javascriptreact",
+          "size": 200,
+          "type": "component",
+          "content": ""
+        },
+        {
+          "id": "mri69qxb0yl1w0l1kieg",
+          "name": "index.css",
+          "path": "src/index.css",
+          "language": "css",
+          "size": 180,
+          "type": "stylesheet",
+          "content": ""
+        },
+        {
+          "id": "mri69qxb2fya8bapjnr",
+          "name": "package.json",
+          "path": "package.json",
+          "language": "json",
+          "size": 700,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxc80k5rv8xuxm",
+          "name": "App.test.jsx",
+          "path": "src/__tests__/App.test.jsx",
+          "language": "javascriptreact",
+          "size": 500,
+          "type": "test",
+          "content": ""
+        },
+        {
+          "id": "mri69qxcb8mgb3yfs1s",
+          "name": "Dockerfile",
+          "path": "Dockerfile",
+          "language": "plaintext",
+          "size": 300,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxcgcvfk4w70o",
+          "name": "docker-compose.yml",
+          "path": "docker-compose.yml",
+          "language": "yaml",
+          "size": 400,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxculc0ud6b07",
+          "name": ".env.example",
+          "path": ".env.example",
+          "language": "plaintext",
+          "size": 200,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxcbv8nm1b848",
+          "name": "README.md",
+          "path": "README.md",
+          "language": "markdown",
+          "size": 1500,
+          "type": "documentation",
+          "content": ""
+        }
+      ],
+      "tags": [
+        "react",
+        "tailwind-css"
+      ],
+      "isFavorite": false,
+      "isPublic": false,
+      "createdAt": "2026-07-12T19:14:20.121Z",
+      "updatedAt": "2026-07-12T19:14:20.121Z",
+      "downloadCount": 0,
+      "views": 0
+    },
+    {
+      "id": "ULieVNh558M",
+      "userId": "Cc0mpXbMbGw",
+      "title": "Analytics Dashboard",
+      "description": "Generated from prompt: \"Generate a dashboard with analytics charts using React and Tailwind CSS\"",
+      "prompt": "Generate a dashboard with analytics charts using React and Tailwind CSS",
+      "status": "completed",
+      "stack": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "files": [
+        {
+          "id": "mri69qxb10k9rvjwh3",
+          "name": "App.jsx",
+          "path": "src/App.jsx",
+          "language": "javascriptreact",
+          "size": 800,
+          "type": "component",
+          "content": ""
+        },
+        {
+          "id": "mri69qxbfc8uyae4zxa",
+          "name": "main.jsx",
+          "path": "src/main.jsx",
+          "language": "javascriptreact",
+          "size": 200,
+          "type": "component",
+          "content": ""
+        },
+        {
+          "id": "mri69qxb0yl1w0l1kieg",
+          "name": "index.css",
+          "path": "src/index.css",
+          "language": "css",
+          "size": 180,
+          "type": "stylesheet",
+          "content": ""
+        },
+        {
+          "id": "mri69qxb2fya8bapjnr",
+          "name": "package.json",
+          "path": "package.json",
+          "language": "json",
+          "size": 700,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxc80k5rv8xuxm",
+          "name": "App.test.jsx",
+          "path": "src/__tests__/App.test.jsx",
+          "language": "javascriptreact",
+          "size": 500,
+          "type": "test",
+          "content": ""
+        },
+        {
+          "id": "mri69qxcb8mgb3yfs1s",
+          "name": "Dockerfile",
+          "path": "Dockerfile",
+          "language": "plaintext",
+          "size": 300,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxcgcvfk4w70o",
+          "name": "docker-compose.yml",
+          "path": "docker-compose.yml",
+          "language": "yaml",
+          "size": 400,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxculc0ud6b07",
+          "name": ".env.example",
+          "path": ".env.example",
+          "language": "plaintext",
+          "size": 200,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mri69qxcbv8nm1b848",
+          "name": "README.md",
+          "path": "README.md",
+          "language": "markdown",
+          "size": 1500,
+          "type": "documentation",
+          "content": ""
+        }
+      ],
+      "tags": [
+        "react",
+        "tailwind-css"
+      ],
+      "isFavorite": false,
+      "isPublic": false,
+      "createdAt": "2026-07-12T19:14:28.279Z",
+      "updatedAt": "2026-07-12T19:14:28.279Z",
+      "downloadCount": 0,
+      "views": 0
+    },
+    {
+      "id": "-F4jRjfI8NE",
+      "userId": "Cc0mpXbMbGw",
+      "title": "Social Platform",
+      "description": "Generated from prompt: \"Create a REST API for a social media platform with JWT authentication\"",
+      "prompt": "Create a REST API for a social media platform with JWT authentication",
+      "status": "completed",
+      "stack": [
+        "Node.js",
+        "Express.js",
+        "JWT Auth"
+      ],
+      "files": [
+        {
+          "id": "mril558zmycsja75ruk",
+          "name": "server.js",
+          "path": "server/server.js",
+          "language": "javascript",
+          "size": 1200,
+          "type": "api",
+          "content": ""
+        },
+        {
+          "id": "mril558z4za4vmgk6y9",
+          "name": "routes.js",
+          "path": "server/routes.js",
+          "language": "javascript",
+          "size": 900,
+          "type": "api",
+          "content": ""
+        },
+        {
+          "id": "mril558zm0w0osmwbd",
+          "name": "authMiddleware.js",
+          "path": "server/middleware/authMiddleware.js",
+          "language": "javascript",
+          "size": 500,
+          "type": "utility",
+          "content": ""
+        },
+        {
+          "id": "mril558zmxwikherivr",
+          "name": ".env.example",
+          "path": ".env.example",
+          "language": "plaintext",
+          "size": 200,
+          "type": "config",
+          "content": ""
+        },
+        {
+          "id": "mril558ziyldvz3zjp",
+          "name": "README.md",
+          "path": "README.md",
+          "language": "markdown",
+          "size": 1500,
+          "type": "documentation",
+          "content": ""
+        }
+      ],
+      "tags": [
+        "node.js",
+        "express.js",
+        "jwt-auth"
+      ],
+      "isFavorite": false,
+      "isPublic": false,
+      "createdAt": "2026-07-13T02:10:42.857Z",
+      "updatedAt": "2026-07-13T02:10:42.857Z",
+      "downloadCount": 0,
+      "views": 0
+    },
+    {
+      "id": "CBAGbj2wbRo",
+      "userId": "Cc0mpXbMbGw",
+      "title": "zomato app",
+      "description": "for food order",
+      "prompt": "build zomato app",
+      "status": "generating",
+      "stack": [],
+      "files": [],
+      "tags": [],
+      "isFavorite": false,
+      "isPublic": false,
+      "createdAt": "2026-07-21T19:10:20.493Z",
+      "updatedAt": "2026-07-21T19:10:20.493Z",
+      "downloadCount": 0,
+      "views": 0
+    }
+  ],
+  "history": [
+    {
+      "id": "hist_1",
+      "userId": "user_1",
+      "prompt": "Build a full-stack e-commerce website with React, Node.js, and MongoDB",
+      "projectId": "proj_1",
+      "projectTitle": "E-Commerce Platform",
+      "generatedAt": "2026-06-01T10:00:00Z",
+      "status": "success",
+      "tokensUsed": 2450,
+      "responseTime": 4200
+    },
+    {
+      "id": "hist_2",
+      "userId": "user_1",
+      "prompt": "Build a task management app with drag-and-drop functionality",
+      "projectId": "proj_2",
+      "projectTitle": "Task Management App",
+      "generatedAt": "2026-06-15T10:00:00Z",
+      "status": "success",
+      "tokensUsed": 1800,
+      "responseTime": 3100
+    },
+    {
+      "id": "hist_3",
+      "userId": "user_1",
+      "prompt": "Create a REST API for user authentication with JWT",
+      "projectId": null,
+      "projectTitle": null,
+      "generatedAt": "2026-07-05T14:00:00Z",
+      "status": "success",
+      "tokensUsed": 1200,
+      "responseTime": 2800
+    },
+    {
+      "id": "IUX2o5_tsSk",
+      "userId": "AZlJ13nKKGs",
+      "prompt": "login page \n\n",
+      "projectId": null,
+      "projectTitle": "Login page \n\n",
+      "generatedAt": "2026-07-12T17:07:54.746Z",
+      "status": "success",
+      "tokensUsed": 556,
+      "responseTime": 0
+    },
+    {
+      "id": "1vE-ZdmL590",
+      "userId": "AZlJ13nKKGs",
+      "prompt": "login page \n\n",
+      "projectId": null,
+      "projectTitle": "Login page \n\n",
+      "generatedAt": "2026-07-12T17:33:47.256Z",
+      "status": "success",
+      "tokensUsed": 556,
+      "responseTime": 0
+    },
+    {
+      "id": "gTUdIzEShjQ",
+      "userId": "AZlJ13nKKGs",
+      "prompt": "login page \n\n",
+      "projectId": null,
+      "projectTitle": "Login page \n\n",
+      "generatedAt": "2026-07-12T17:34:12.372Z",
+      "status": "success",
+      "tokensUsed": 556,
+      "responseTime": 0
+    },
+    {
+      "id": "HSQCJxzHUl8",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "login page \n\n",
+      "projectId": null,
+      "projectTitle": "Login page \n\n",
+      "generatedAt": "2026-07-12T18:45:24.577Z",
+      "status": "success",
+      "tokensUsed": 556,
+      "responseTime": 2800
+    },
+    {
+      "id": "pjv07CaM_Kk",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "login page ",
+      "projectId": null,
+      "projectTitle": "Login page ",
+      "generatedAt": "2026-07-12T18:51:13.367Z",
+      "status": "success",
+      "tokensUsed": 532,
+      "responseTime": 2800
+    },
+    {
+      "id": "kU7YBs5_lec",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "food delvery app \n",
+      "projectId": null,
+      "projectTitle": "Food delvery app \n",
+      "generatedAt": "2026-07-12T18:51:40.804Z",
+      "status": "success",
+      "tokensUsed": 1616,
+      "responseTime": 3550
+    },
+    {
+      "id": "pCqb9p4hCTM",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "food delvery app \n",
+      "projectId": null,
+      "projectTitle": "Food delvery app \n",
+      "generatedAt": "2026-07-12T18:52:37.838Z",
+      "status": "success",
+      "tokensUsed": 616,
+      "responseTime": 2800
+    },
+    {
+      "id": "5KqhyvspOto",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "food delvery app \n",
+      "projectId": null,
+      "projectTitle": "Food delvery app \n",
+      "generatedAt": "2026-07-12T18:53:02.892Z",
+      "status": "success",
+      "tokensUsed": 616,
+      "responseTime": 2800
+    },
+    {
+      "id": "2WeY3BzD1lo",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "food delvery app \n",
+      "projectId": null,
+      "projectTitle": "Food delvery app \n",
+      "generatedAt": "2026-07-12T18:53:18.143Z",
+      "status": "success",
+      "tokensUsed": 616,
+      "responseTime": 2800
+    },
+    {
+      "id": "h52-8LzgOGg",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "food delvery app \n",
+      "projectId": null,
+      "projectTitle": "Food delvery app \n",
+      "generatedAt": "2026-07-12T18:53:38.542Z",
+      "status": "success",
+      "tokensUsed": 1616,
+      "responseTime": 3550
+    },
+    {
+      "id": "hjj1gtNCoCg",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Generate a dashboard with analytics charts using React and Tailwind CSS",
+      "projectId": null,
+      "projectTitle": "Analytics Dashboard",
+      "generatedAt": "2026-07-12T18:56:59.598Z",
+      "status": "success",
+      "tokensUsed": 2052,
+      "responseTime": 3400
+    },
+    {
+      "id": "8IMVscQVNZo",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Build a task management app with drag-and-drop functionality",
+      "projectId": null,
+      "projectTitle": "Task Management App",
+      "generatedAt": "2026-07-12T18:58:09.076Z",
+      "status": "success",
+      "tokensUsed": 2120,
+      "responseTime": 3550
+    },
+    {
+      "id": "rxbnaQe_nCk",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Build a task management app with drag-and-drop functionality",
+      "projectId": null,
+      "projectTitle": "Task Management App",
+      "generatedAt": "2026-07-12T18:58:18.539Z",
+      "status": "success",
+      "tokensUsed": 2720,
+      "responseTime": 4000
+    },
+    {
+      "id": "uyZ8VVrcnUA",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Create a REST API for a social media platform with JWT authentication",
+      "projectId": null,
+      "projectTitle": "Social Platform",
+      "generatedAt": "2026-07-12T18:59:41.288Z",
+      "status": "success",
+      "tokensUsed": 1828,
+      "responseTime": 3250
+    },
+    {
+      "id": "z2AFSz7zVz8",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Create a REST API for a social media platform with JWT authentication",
+      "projectId": null,
+      "projectTitle": "Social Platform",
+      "generatedAt": "2026-07-12T18:59:47.930Z",
+      "status": "success",
+      "tokensUsed": 2428,
+      "responseTime": 3700
+    },
+    {
+      "id": "zslUErlVG2Q",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Generate a dashboard with analytics charts using React and Tailwind CSS",
+      "projectId": null,
+      "projectTitle": "Analytics Dashboard",
+      "generatedAt": "2026-07-12T19:14:16.848Z",
+      "status": "success",
+      "tokensUsed": 2652,
+      "responseTime": 3850
+    },
+    {
+      "id": "X7Nnn3Onui4",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Generate a dashboard with analytics charts using React and Tailwind CSS ",
+      "projectId": null,
+      "projectTitle": "Analytics Dashboard",
+      "generatedAt": "2026-07-12T19:17:06.659Z",
+      "status": "success",
+      "tokensUsed": 2064,
+      "responseTime": 3400
+    },
+    {
+      "id": "qfMG52OJwl0",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Create a SaaS analytics dashboard with React, TypeScript, Tailwind CSS, featuring charts, KPI metrics, user management table, and responsive layout.",
+      "projectId": null,
+      "projectTitle": "Analytics Dashboard",
+      "generatedAt": "2026-07-12T19:20:52.708Z",
+      "status": "success",
+      "tokensUsed": 3776,
+      "responseTime": 4000
+    },
+    {
+      "id": "TaDEtITyiyg",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Create a REST API for a social media platform with JWT authentication",
+      "projectId": null,
+      "projectTitle": "Social Platform",
+      "generatedAt": "2026-07-13T02:10:36.372Z",
+      "status": "success",
+      "tokensUsed": 1828,
+      "responseTime": 3250
+    },
+    {
+      "id": "IvDO6TpOzkw",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "zomato app\n",
+      "projectId": null,
+      "projectTitle": "Zomato app\n",
+      "generatedAt": "2026-07-21T18:42:06.714Z",
+      "status": "success",
+      "tokensUsed": 1532,
+      "responseTime": 3550
+    },
+    {
+      "id": "_f2JPWziE-Y",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Build a full-stack e-commerce website with React, Node.js, and MongoDB",
+      "projectId": null,
+      "projectTitle": "E-Commerce Platform",
+      "generatedAt": "2026-07-21T18:44:03.477Z",
+      "status": "success",
+      "tokensUsed": 2640,
+      "responseTime": 3850
+    },
+    {
+      "id": "YLPfc5cbmeM",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "create login page\n",
+      "projectId": null,
+      "projectTitle": "Create login page\n",
+      "generatedAt": "2026-07-21T18:59:07.796Z",
+      "status": "success",
+      "tokensUsed": 616,
+      "responseTime": 2800
+    },
+    {
+      "id": "OKEvVXBtRao",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Build a full-stack e-commerce website with React, Node.js, and MongoDB",
+      "projectId": null,
+      "projectTitle": "E-Commerce Platform",
+      "generatedAt": "2026-07-21T19:08:52.945Z",
+      "status": "success",
+      "tokensUsed": 2640,
+      "responseTime": 3850
+    },
+    {
+      "id": "LE8D_QV2i1M",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "Generate a dashboard with analytics charts using React and Tailwind CSS",
+      "projectId": null,
+      "projectTitle": "Analytics Dashboard",
+      "generatedAt": "2026-07-22T02:05:49.934Z",
+      "status": "success",
+      "tokensUsed": 2652,
+      "responseTime": 3850
+    },
+    {
+      "id": "TIL_-E2Oy4k",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "login page created\n",
+      "projectId": null,
+      "projectTitle": "Login page created\n",
+      "generatedAt": "2026-07-22T10:49:53.597Z",
+      "status": "success",
+      "tokensUsed": 628,
+      "responseTime": 2800
+    },
+    {
+      "id": "cFrL_u2qm-4",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "create login page",
+      "projectId": null,
+      "projectTitle": "Create login page",
+      "generatedAt": "2026-07-22T12:32:42.350Z",
+      "status": "success",
+      "tokensUsed": 604,
+      "responseTime": 2800
+    },
+    {
+      "id": "GIChM3SFDCI",
+      "userId": "Cc0mpXbMbGw",
+      "prompt": "simple calculater\n",
+      "projectId": null,
+      "projectTitle": "Simple calculater\n",
+      "generatedAt": "2026-07-22T15:23:48.037Z",
+      "status": "success",
+      "tokensUsed": 1616,
+      "responseTime": 3550
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_1",
+      "userId": "user_1",
+      "title": "Project Generated Successfully",
+      "message": "Your E-Commerce Platform has been generated and is ready to download.",
+      "type": "success",
+      "isRead": false,
+      "createdAt": "2026-06-01T10:30:00Z",
+      "link": "/dashboard/projects/proj_1"
+    },
+    {
+      "id": "notif_2",
+      "userId": "user_1",
+      "title": "Welcome to AI Code Generator!",
+      "message": "Start generating your first project with AI. Try our templates to get started quickly.",
+      "type": "info",
+      "isRead": true,
+      "createdAt": "2025-01-15T10:00:00Z",
+      "link": "/dashboard/templates"
+    },
+    {
+      "id": "notif_3",
+      "userId": "user_2",
+      "title": "Welcome to AI Code Generator!",
+      "message": "Start generating your first project with AI.",
+      "type": "info",
+      "isRead": false,
+      "createdAt": "2025-02-20T10:00:00Z",
+      "link": "/dashboard/templates"
+    },
+    {
+      "id": "0EQWu2BrHNM",
+      "userId": "AZlJ13nKKGs",
+      "title": "Welcome to AI Code Generator!",
+      "message": "Start generating your first project with AI. Try our templates to get started quickly.",
+      "type": "info",
+      "isRead": false,
+      "createdAt": "2026-07-12T10:53:24.748Z",
+      "link": "/dashboard/templates"
+    },
+    {
+      "id": "ols2ys5WBh8",
+      "userId": "Cc0mpXbMbGw",
+      "title": "Welcome to AI Code Generator!",
+      "message": "Start generating your first project with AI. Try our templates to get started quickly.",
+      "type": "info",
+      "isRead": false,
+      "createdAt": "2026-07-12T17:43:57.269Z",
+      "link": "/dashboard/templates"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tmpl_1",
+      "title": "E-Commerce Platform",
+      "description": "Full-stack e-commerce with product listing, cart, checkout, and admin panel.",
+      "category": "E-Commerce",
+      "prompt": "Build a complete e-commerce website with React frontend, Node.js backend, MongoDB database, JWT authentication, product management, shopping cart, and checkout flow.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Tailwind CSS",
+        "JWT Auth"
+      ],
+      "thumbnail": null,
+      "isPopular": true,
+      "usageCount": 1247,
+      "createdAt": "2025-01-01T00:00:00Z",
+      "tags": [
+        "ecommerce",
+        "fullstack",
+        "popular"
+      ]
+    },
+    {
+      "id": "tmpl_2",
+      "title": "SaaS Dashboard",
+      "description": "Analytics dashboard with charts, metrics, and user management.",
+      "category": "Dashboard",
+      "prompt": "Create a SaaS analytics dashboard with React, TypeScript, Tailwind CSS, featuring charts, KPI metrics, user management table, and responsive layout.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "REST API"
+      ],
+      "thumbnail": null,
+      "isPopular": true,
+      "usageCount": 986,
+      "createdAt": "2025-01-01T00:00:00Z",
+      "tags": [
+        "dashboard",
+        "analytics",
+        "saas"
+      ]
+    },
+    {
+      "id": "tmpl_3",
+      "title": "Blog Platform",
+      "description": "Full-featured blog with markdown support, categories, and SEO.",
+      "category": "Blog",
+      "prompt": "Build a blog platform with Next.js, TypeScript, Tailwind CSS, markdown content support, categories, tags, search, and SEO optimization.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL"
+      ],
+      "thumbnail": null,
+      "isPopular": false,
+      "usageCount": 654,
+      "createdAt": "2025-01-01T00:00:00Z",
+      "tags": [
+        "blog",
+        "nextjs",
+        "cms"
+      ]
+    },
+    {
+      "id": "tmpl_4",
+      "title": "REST API Boilerplate",
+      "description": "Production-ready REST API with authentication, validation, and documentation.",
+      "category": "API",
+      "prompt": "Generate a REST API boilerplate with Node.js, Express.js, MongoDB, JWT authentication, input validation, error handling, and Swagger documentation.",
+      "stack": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT Auth",
+        "REST API"
+      ],
+      "thumbnail": null,
+      "isPopular": true,
+      "usageCount": 1543,
+      "createdAt": "2025-01-01T00:00:00Z",
+      "tags": [
+        "api",
+        "nodejs",
+        "boilerplate"
+      ]
+    },
+    {
+      "id": "tmpl_5",
+      "title": "Portfolio Website",
+      "description": "Modern developer portfolio with animations and dark mode.",
+      "category": "Portfolio",
+      "prompt": "Create a modern portfolio website with React, TypeScript, Tailwind CSS, Framer Motion animations, dark/light mode, project showcase, and contact form.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "thumbnail": null,
+      "isPopular": false,
+      "usageCount": 823,
+      "createdAt": "2025-01-01T00:00:00Z",
+      "tags": [
+        "portfolio",
+        "animations",
+        "personal"
+      ]
+    },
+    {
+      "id": "tmpl_6",
+      "title": "Authentication System",
+      "description": "Complete auth system with JWT, OAuth, and role-based access.",
+      "category": "Authentication",
+      "prompt": "Build a complete authentication system with Node.js, JWT tokens, refresh token rotation, Google OAuth, email verification, password reset, and role-based access control.",
+      "stack": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT Auth"
+      ],
+      "thumbnail": null,
+      "isPopular": true,
+      "usageCount": 2102,
+      "createdAt": "2025-01-01T00:00:00Z",
+      "tags": [
+        "auth",
+        "jwt",
+        "oauth",
+        "security"
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "settings_1",
+      "siteName": "AI Code Generator",
+      "siteDescription": "Generate production-ready applications with AI",
+      "maxProjects": 50,
+      "maxFileSize": 5242880,
+      "allowRegistration": true,
+      "maintenanceMode": false,
+      "defaultTheme": "dark",
+      "aiModel": "gpt-4o",
+      "maxTokensPerRequest": 8000
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "log_1",
+      "userId": "user_1",
+      "action": "PROJECT_GENERATED",
+      "description": "Generated project: E-Commerce Platform",
+      "ip": "192.168.1.1",
+      "userAgent": "Mozilla/5.0",
+      "createdAt": "2026-06-01T10:00:00Z",
+      "metadata": {
+        "projectId": "proj_1"
+      }
+    },
+    {
+      "id": "log_2",
+      "userId": "user_1",
+      "action": "USER_LOGIN",
+      "description": "User logged in successfully",
+      "ip": "192.168.1.1",
+      "userAgent": "Mozilla/5.0",
+      "createdAt": "2026-07-10T09:30:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "log_3",
+      "userId": "user_2",
+      "action": "PROJECT_GENERATED",
+      "description": "Generated project: Portfolio Website",
+      "ip": "192.168.1.2",
+      "userAgent": "Mozilla/5.0",
+      "createdAt": "2026-07-01T10:00:00Z",
+      "metadata": {
+        "projectId": "proj_3"
+      }
+    },
+    {
+      "id": "40wLgIyQMe4",
+      "userId": "AZlJ13nKKGs",
+      "action": "USER_REGISTERED",
+      "description": "New user registered",
+      "createdAt": "2026-07-12T10:53:24.737Z",
+      "metadata": {}
+    },
+    {
+      "id": "cv7P0Zk8zD0",
+      "userId": "Cc0mpXbMbGw",
+      "action": "USER_REGISTERED",
+      "description": "New user registered",
+      "createdAt": "2026-07-12T17:43:57.262Z",
+      "metadata": {}
+    }
+  ],
+  "favoriteProjects": [
+    {
+      "id": "fav_1",
+      "userId": "user_1",
+      "projectId": "proj_1",
+      "addedAt": "2026-06-01T10:30:00Z"
+    },
+    {
+      "id": "fav_2",
+      "userId": "user_2",
+      "projectId": "proj_3",
+      "addedAt": "2026-07-01T10:15:00Z"
+    }
+  ],
+  "userSessions": [
+    {
+      "id": "sess_1",
+      "userId": "user_1",
+      "token": "session_token_user1_abc123",
+      "createdAt": "2026-07-10T09:30:00Z",
+      "expiresAt": "2026-07-17T09:30:00Z",
+      "ip": "192.168.1.1",
+      "userAgent": "Mozilla/5.0",
+      "isActive": true
+    },
+    {
+      "id": "TgIGOKdy--o",
+      "userId": "AZlJ13nKKGs",
+      "token": "session_mrhodpxwj5w8ndtloea",
+      "createdAt": "2026-07-12T10:53:29.108Z",
+      "expiresAt": "2026-07-19T10:53:29.108Z",
+      "isActive": false
+    },
+    {
+      "id": "Z0P7XYwU5KE",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mri31nd59wnfadvj036",
+      "createdAt": "2026-07-12T17:44:00.137Z",
+      "expiresAt": "2026-07-19T17:44:00.137Z",
+      "isActive": true
+    },
+    {
+      "id": "NIvCuuy5NZo",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mri3zeu0cjope8ft2jd",
+      "createdAt": "2026-07-12T18:10:15.384Z",
+      "expiresAt": "2026-07-19T18:10:15.384Z",
+      "isActive": false
+    },
+    {
+      "id": "8ZZ4lB3UIIM",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mri693bxmsvu1stizri",
+      "createdAt": "2026-07-12T19:13:46.269Z",
+      "expiresAt": "2026-08-11T19:13:46.269Z",
+      "isActive": true
+    },
+    {
+      "id": "PjSrpjSs9Mk",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mri6hbs2dvxr09n2hpn",
+      "createdAt": "2026-07-12T19:20:10.467Z",
+      "expiresAt": "2026-08-11T19:20:10.466Z",
+      "isActive": true
+    },
+    {
+      "id": "YMOVUwtsyKE",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mrik01gyntlvmzk8z6c",
+      "createdAt": "2026-07-13T01:38:38.578Z",
+      "expiresAt": "2026-08-12T01:38:38.578Z",
+      "isActive": false
+    },
+    {
+      "id": "2KXElfs-r_E",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mruzx4g5df5tq5zo7f4",
+      "createdAt": "2026-07-21T18:37:30.437Z",
+      "expiresAt": "2026-08-20T18:37:30.437Z",
+      "isActive": false
+    },
+    {
+      "id": "aaLm--CeA60",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mrv02q825bpnzobrpi9",
+      "createdAt": "2026-07-21T18:41:51.938Z",
+      "expiresAt": "2026-07-28T18:41:51.938Z",
+      "isActive": false
+    },
+    {
+      "id": "ZBUDFo7gOKQ",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mrvgms318p5wttjbv7s",
+      "createdAt": "2026-07-22T02:25:21.325Z",
+      "expiresAt": "2026-07-29T02:25:21.325Z",
+      "isActive": true
+    },
+    {
+      "id": "zanUvEXjzHE",
+      "userId": "Cc0mpXbMbGw",
+      "token": "session_mrvyh45l3hk3san397",
+      "createdAt": "2026-07-22T10:44:50.121Z",
+      "expiresAt": "2026-07-29T10:44:50.121Z",
+      "isActive": true
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

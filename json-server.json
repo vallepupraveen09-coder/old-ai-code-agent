@@ -1,0 +1,6 @@
+{
+  "port": 3001,
+  "bodyParser": {
+    "limit": "10mb"
+  }
+}
