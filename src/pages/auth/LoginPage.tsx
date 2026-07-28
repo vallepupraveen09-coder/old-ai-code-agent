@@ -28,7 +28,13 @@ export const LoginPage: React.FC = () => {
     const loadingToast = toast.loading('Logging in...');
 
     try {
-      const user = await authService.login(data);
+      // Map email field to identifier for auth service
+      const credentials = {
+        ...data,
+        identifier: data.email,
+        rememberMe: data.remember,
+      };
+      const user = await authService.login(credentials);
       setUser(user);
       toast.success('Login successful!', { id: loadingToast });
       navigate(ROUTES.DASHBOARD);
@@ -70,8 +76,8 @@ export const LoginPage: React.FC = () => {
                 label="Username or Email"
                 placeholder="johndoe or john@example.com"
                 autoComplete="username"
-                error={errors.identifier?.message}
-                {...register('identifier', {
+                error={errors.email?.message}
+                {...register('email', {
                   required: 'Username or email is required',
                 })}
               />
@@ -124,12 +130,12 @@ export const LoginPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
-                  id="rememberMe"
+                  id="remember"
                   className="h-4 w-4 rounded border-border text-primary focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                  {...register('rememberMe')}
+                  {...register('remember')}
                 />
                 <label
-                  htmlFor="rememberMe"
+                  htmlFor="remember"
                   className="text-sm text-muted-foreground"
                 >
                   Remember me for 30 days

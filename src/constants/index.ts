@@ -234,9 +234,22 @@ export const LOCAL_STORAGE_KEYS = {
   LAST_PROMPT: 'acg_last_prompt',
   CODE_THEME: 'acg_code_theme',
   USER_AVATAR: 'acg_user_avatar',  // stored separately — base64 can be large
+  CHAT_SESSIONS: 'acg_chat_sessions',
 } as const;
 
 export const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 days in ms
 export const REMEMBER_ME_DURATION = 30 * 24 * 60 * 60 * 1000; // 30 days in ms
 export const MAX_LOGIN_ATTEMPTS = 5;
 export const LOCKOUT_DURATION = 15 * 60 * 1000; // 15 minutes
+
+// React Query cache keys — shared across all hooks and pages
+export const QUERY_KEYS = {
+  PROJECTS: 'projects',
+  HISTORY: 'history',
+  SAVED_CODE: 'savedCode',
+  FAVORITES: 'favoriteProjects',
+  NOTIFICATIONS: 'notifications',
+  TEMPLATES: 'templates',
+  SETTINGS: 'settings',
+  USERS: 'users',
+} as const;

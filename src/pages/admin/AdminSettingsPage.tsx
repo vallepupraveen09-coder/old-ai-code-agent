@@ -110,7 +110,7 @@ export const AdminSettingsPage = () => {
                 onChange={(e) => update('maxFileSize', parseInt(e.target.value))}
                 className="input-field" />
               <p className="text-xs text-muted-foreground mt-1">
-                Currently: {(settings.maxFileSize / 1024 / 1024).toFixed(0)} MB
+                Currently: {((settings.maxFileSize ?? 0) / 1024 / 1024).toFixed(0)} MB
               </p>
             </div>
           </div>

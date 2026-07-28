@@ -153,7 +153,7 @@ export const TemplatesPage = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-muted-foreground flex items-center gap-1">
                     <Zap className="h-3 w-3" />
-                    {template.usageCount.toLocaleString()} uses
+                    {(template.usageCount ?? 0).toLocaleString()} uses
                   </span>
                   <Button
                     size="sm"

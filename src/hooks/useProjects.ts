@@ -3,20 +3,21 @@ import api from '../services/api';
 import type { Project } from '../types';
 import { useAuthStore } from '../store/authStore';
 import { generateId } from '../lib/utils';
+import { QUERY_KEYS } from '../constants';
 import toast from 'react-hot-toast';
-
-const QUERY_KEY = 'projects';
 
 export function useProjects() {
   const user = useAuthStore((s) => s.user);
 
   return useQuery<Project[]>({
-    queryKey: [QUERY_KEY, user?.id],
+    queryKey: [QUERY_KEYS.PROJECTS, user?.id],
     queryFn: async () => {
       const res = await api.get<Project[]>(`/projects?userId=${user?.id}&_sort=createdAt&_order=desc`);
       return res.data;
     },
     enabled: !!user?.id,
+    refetchOnWindowFocus: true,
+    staleTime: 0, // always re-fetch when invalidated
   });
 }
 
@@ -48,7 +49,8 @@ export function useCreateProject() {
       return res.data;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: [QUERY_KEY] });
+      qc.invalidateQueries({ queryKey: [QUERY_KEYS.PROJECTS] });
+      qc.invalidateQueries({ queryKey: [QUERY_KEYS.HISTORY] });
       toast.success('Project created!');
     },
     onError: () => toast.error('Failed to create project'),
@@ -67,7 +69,7 @@ export function useUpdateProject() {
       return res.data;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: [QUERY_KEY] });
+      qc.invalidateQueries({ queryKey: [QUERY_KEYS.PROJECTS] });
     },
     onError: () => toast.error('Failed to update project'),
   });
@@ -82,7 +84,7 @@ export function useDeleteProject() {
       return id;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: [QUERY_KEY] });
+      qc.invalidateQueries({ queryKey: [QUERY_KEYS.PROJECTS] });
       toast.success('Project deleted');
     },
     onError: () => toast.error('Failed to delete project'),
@@ -101,7 +103,7 @@ export function useToggleFavorite() {
       return res.data;
     },
     onSuccess: (updated) => {
-      qc.invalidateQueries({ queryKey: [QUERY_KEY] });
+      qc.invalidateQueries({ queryKey: [QUERY_KEYS.PROJECTS] });
       toast.success(updated.isFavorite ? 'Added to favorites' : 'Removed from favorites');
     },
   });

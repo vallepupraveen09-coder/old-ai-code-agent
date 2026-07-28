@@ -84,6 +84,7 @@ export interface GenerationResult {
   techStack: string[];
   readme: string;
   folderStructure: FolderNode;
+  warnings?: string[];
 }
 
 // Folder structure
@@ -161,9 +162,11 @@ export interface Template {
 
 // Login credentials
 export interface LoginCredentials {
+  identifier?: string;
   email: string;
   password: string;
   remember?: boolean;
+  rememberMe?: boolean;
 }
 
 // Register data
@@ -189,6 +192,7 @@ export interface AppSettings {
   allowRegistration: boolean;
   defaultTheme: 'light' | 'dark';
   maxProjectsPerUser: number;
+  maxProjects?: number;
   maxFileSize?: number;
   aiModel?: string;
   maxTokensPerRequest?: number;
@@ -196,3 +200,20 @@ export interface AppSettings {
 
 // Tech Stack type
 export type TechStack = string;
+
+// Project analysis for AI generation
+export interface ProjectAnalysis {
+  projectType: string;
+  description: string;
+  technologies: TechStack[];
+  features: string[];
+  architecture: 'frontend' | 'backend' | 'fullstack' | 'mobile' | 'extension' | 'api';
+  hasAuth: boolean;
+  hasDatabase: boolean;
+  hasRealtime: boolean;
+  hasPayment: boolean;
+  hasSearch: boolean;
+  hasUploads: boolean;
+  hasDarkMode: boolean;
+  hasResponsive: boolean;
+}

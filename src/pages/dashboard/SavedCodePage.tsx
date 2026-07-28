@@ -1,109 +1,41 @@
 import { useState } from 'react';
-import { Bookmark, Copy, Trash2, Search, Code2, Plus, Check } from 'lucide-react';
+import { Bookmark, Copy, Trash2, Search, Code2, Plus, Check, Loader2, CloudOff } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { copyToClipboard, formatRelativeTime, generateId } from '../../lib/utils';
+import { useSavedCode, useSaveCode, useDeleteSavedCode } from '../../hooks/useGenerationPersistence';
+import type { SavedCodeItem } from '../../hooks/useGenerationPersistence';
 import toast from 'react-hot-toast';
-
-interface SavedSnippet {
-  id: string;
-  title: string;
-  code: string;
-  language: string;
-  description: string;
-  savedAt: string;
-  tags: string[];
-}
 
 const LANG_COLORS: Record<string, string> = {
   typescript: 'text-blue-400', javascript: 'text-yellow-400',
   python: 'text-green-400', css: 'text-purple-400',
   html: 'text-orange-400', json: 'text-orange-300',
   bash: 'text-gray-400', sql: 'text-cyan-400',
+  typescriptreact: 'text-blue-300', javascriptreact: 'text-yellow-300',
 };
 
-const DEFAULT_SNIPPETS: SavedSnippet[] = [
-  {
-    id: 'snip_1', title: 'React Custom Hook — useLocalStorage',
-    language: 'typescript', description: 'Syncs state with localStorage',
-    savedAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-    tags: ['react', 'hooks'],
-    code: `import { useState } from 'react';
-
-export function useLocalStorage<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const item = localStorage.getItem(key);
-      return item ? JSON.parse(item) : initial;
-    } catch { return initial; }
-  });
-  const set = (v: T) => {
-    setValue(v);
-    localStorage.setItem(key, JSON.stringify(v));
-  };
-  return [value, set] as const;
-}`,
-  },
-  {
-    id: 'snip_2', title: 'Express JWT Auth Middleware',
-    language: 'typescript', description: 'JWT protection for Express routes',
-    savedAt: new Date(Date.now() - 86400000 * 5).toISOString(),
-    tags: ['express', 'jwt', 'auth'],
-    code: `import jwt from 'jsonwebtoken';
-import type { Request, Response, NextFunction } from 'express';
-
-export const protect = (req: any, res: Response, next: NextFunction) => {
-  const token = req.headers.authorization?.split(' ')[1];
-  if (!token) return res.status(401).json({ message: 'Unauthorized' });
-  try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET!);
-    next();
-  } catch {
-    res.status(401).json({ message: 'Invalid token' });
-  }
-};`,
-  },
-  {
-    id: 'snip_3', title: 'Glassmorphism Card — Tailwind CSS',
-    language: 'html', description: 'Glassmorphism card with Tailwind utilities',
-    savedAt: new Date(Date.now() - 86400000 * 7).toISOString(),
-    tags: ['tailwind', 'css', 'ui'],
-    code: `<div class="relative overflow-hidden rounded-2xl
-  bg-white/10 backdrop-blur-md border border-white/20
-  shadow-xl p-6 hover:bg-white/15 transition-all">
-  <div class="flex items-center gap-4 mb-4">
-    <div class="h-12 w-12 rounded-full bg-gradient-to-br
-      from-blue-500 to-purple-600 flex items-center justify-center">
-      <span class="text-white font-bold">A</span>
-    </div>
-    <div>
-      <h3 class="font-semibold text-white">Card Title</h3>
-      <p class="text-white/60 text-sm">Subtitle text</p>
-    </div>
-  </div>
-  <p class="text-white/80 text-sm leading-relaxed">
-    Card content goes here.
-  </p>
-</div>`,
-  },
-];
-
 export const SavedCodePage = () => {
-  const [snippets, setSnippets] = useLocalStorage<SavedSnippet[]>('acg_saved_snippets', DEFAULT_SNIPPETS);
+  const { data: snippets = [], isLoading, isError } = useSavedCode();
+  const saveCode = useSaveCode();
+  const deleteCode = useDeleteSavedCode();
+
   const [search, setSearch] = useState('');
   const [copied, setCopied] = useState<string | null>(null);
-  const [active, setActive] = useState<SavedSnippet | null>(snippets[0] ?? null);
+  const [active, setActive] = useState<SavedCodeItem | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: '', code: '', language: 'typescript', description: '' });
+
+  // Set first snippet as active when data loads
+  const activeSnippet = active ?? snippets[0] ?? null;
 
   const filtered = snippets.filter((s) =>
     s.title.toLowerCase().includes(search.toLowerCase()) ||
     s.language.toLowerCase().includes(search.toLowerCase()) ||
-    s.tags.some((t) => t.includes(search.toLowerCase()))
+    (s.tags ?? []).some((t) => t.includes(search.toLowerCase()))
   );
 
-  const handleCopy = async (s: SavedSnippet) => {
+  const handleCopy = async (s: SavedCodeItem) => {
     await copyToClipboard(s.code);
     setCopied(s.id);
     toast.success('Copied!');
@@ -111,27 +43,27 @@ export const SavedCodePage = () => {
   };
 
   const handleDelete = (id: string) => {
-    const updated = snippets.filter((s) => s.id !== id);
-    setSnippets(updated);
-    if (active?.id === id) setActive(updated[0] ?? null);
-    toast.success('Snippet deleted');
+    deleteCode.mutate(id, {
+      onSuccess: () => {
+        if (activeSnippet?.id === id) setActive(null);
+      },
+    });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!form.title.trim() || !form.code.trim()) {
       toast.error('Title and code are required');
       return;
     }
-    const snippet: SavedSnippet = {
-      id: `snip_${generateId()}`, ...form,
-      savedAt: new Date().toISOString(), tags: [form.language],
-    };
-    const updated = [snippet, ...snippets];
-    setSnippets(updated);
-    setActive(snippet);
+    await saveCode.mutateAsync({
+      title: form.title,
+      code: form.code,
+      language: form.language,
+      description: form.description,
+      tags: [form.language],
+    });
     setForm({ title: '', code: '', language: 'typescript', description: '' });
     setShowForm(false);
-    toast.success('Snippet saved!');
   };
 
   return (
@@ -153,6 +85,14 @@ export const SavedCodePage = () => {
         </Button>
       </div>
 
+      {/* Backend error notice */}
+      {isError && (
+        <div className="flex items-center gap-2 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg text-sm text-yellow-600">
+          <CloudOff className="h-4 w-4 flex-shrink-0" />
+          Could not connect to backend. Make sure json-server is running on port 3001.
+        </div>
+      )}
+
       {/* Add Form */}
       {showForm && (
         <Card className="border-primary/30 animate-scale-in">
@@ -163,30 +103,38 @@ export const SavedCodePage = () => {
           <CardContent className="space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <input
-                value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="Title *" className="input-field md:col-span-2"
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                placeholder="Title *"
+                className="input-field md:col-span-2"
               />
               <select
-                value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })}
+                value={form.language}
+                onChange={(e) => setForm({ ...form, language: e.target.value })}
                 className="input-field"
               >
-                {['typescript','javascript','python','html','css','json','bash','sql'].map((l) => (
+                {['typescript', 'javascript', 'typescriptreact', 'python', 'html', 'css', 'json', 'bash', 'sql'].map((l) => (
                   <option key={l} value={l}>{l}</option>
                 ))}
               </select>
             </div>
             <input
-              value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}
-              placeholder="Description (optional)" className="input-field"
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+              placeholder="Description (optional)"
+              className="input-field"
             />
             <textarea
-              value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })}
+              value={form.code}
+              onChange={(e) => setForm({ ...form, code: e.target.value })}
               placeholder="Paste your code here... *"
               className="input-field min-h-[140px] font-mono text-xs resize-none"
             />
             <div className="flex gap-2 justify-end">
               <Button variant="outline" size="sm" onClick={() => setShowForm(false)}>Cancel</Button>
-              <Button size="sm" onClick={handleSave}>Save Snippet</Button>
+              <Button size="sm" onClick={handleSave} isLoading={saveCode.isPending}>
+                {saveCode.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save Snippet'}
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -200,17 +148,30 @@ export const SavedCodePage = () => {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
               <input
-                type="text" placeholder="Search snippets..."
-                value={search} onChange={(e) => setSearch(e.target.value)}
+                type="text"
+                placeholder="Search snippets..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
                 className="w-full h-9 pl-9 pr-3 rounded-lg border border-input bg-background text-xs focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
 
             <div className="flex-1 overflow-y-auto space-y-1">
-              {filtered.length === 0 ? (
+              {isLoading ? (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              ) : filtered.length === 0 ? (
                 <div className="text-center py-10">
                   <Bookmark className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                  <p className="text-xs text-muted-foreground">No snippets found</p>
+                  <p className="text-xs text-muted-foreground">
+                    {snippets.length === 0 ? 'No saved snippets yet' : 'No snippets match search'}
+                  </p>
+                  {snippets.length === 0 && (
+                    <Button size="sm" className="mt-3" onClick={() => setShowForm(true)}>
+                      <Plus className="h-3.5 w-3.5" /> Save first snippet
+                    </Button>
+                  )}
                 </div>
               ) : (
                 filtered.map((s) => (
@@ -218,7 +179,7 @@ export const SavedCodePage = () => {
                     key={s.id}
                     onClick={() => setActive(s)}
                     className={`w-full text-left p-3 rounded-lg transition-all group border ${
-                      active?.id === s.id
+                      activeSnippet?.id === s.id
                         ? 'bg-primary/10 border-primary/30'
                         : 'hover:bg-accent border-transparent'
                     }`}
@@ -236,7 +197,9 @@ export const SavedCodePage = () => {
                         onClick={(e) => { e.stopPropagation(); handleDelete(s.id); }}
                         className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive transition-all"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        {deleteCode.isPending && deleteCode.variables === s.id
+                          ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          : <Trash2 className="h-3.5 w-3.5" />}
                       </button>
                     </div>
                   </button>
@@ -248,29 +211,30 @@ export const SavedCodePage = () => {
 
         {/* Code viewer */}
         <Card className="lg:col-span-2 flex flex-col overflow-hidden">
-          {active ? (
+          {activeSnippet ? (
             <>
-              {/* File header */}
               <div className="flex items-center justify-between px-5 py-3 border-b border-border">
                 <div>
-                  <h3 className="font-semibold text-sm text-foreground">{active.title}</h3>
+                  <h3 className="font-semibold text-sm text-foreground">{activeSnippet.title}</h3>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <Code2 className={`h-3.5 w-3.5 ${LANG_COLORS[active.language] || 'text-muted-foreground'}`} />
-                    <span className="text-xs text-muted-foreground">{active.language}</span>
-                    {active.description && <span className="text-xs text-muted-foreground">— {active.description}</span>}
+                    <Code2 className={`h-3.5 w-3.5 ${LANG_COLORS[activeSnippet.language] || 'text-muted-foreground'}`} />
+                    <span className="text-xs text-muted-foreground">{activeSnippet.language}</span>
+                    {activeSnippet.description && (
+                      <span className="text-xs text-muted-foreground">— {activeSnippet.description}</span>
+                    )}
                   </div>
                 </div>
                 <div className="flex gap-2">
                   <button
-                    onClick={() => handleCopy(active)}
+                    onClick={() => handleCopy(activeSnippet)}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs border border-border hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
                   >
-                    {copied === active.id
+                    {copied === activeSnippet.id
                       ? <><Check className="h-3.5 w-3.5 text-emerald-500" /><span className="text-emerald-500">Copied!</span></>
                       : <><Copy className="h-3.5 w-3.5" />Copy</>}
                   </button>
                   <button
-                    onClick={() => handleDelete(active.id)}
+                    onClick={() => handleDelete(activeSnippet.id)}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs border border-destructive/30 hover:bg-destructive/10 text-destructive transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" />Delete
@@ -278,21 +242,19 @@ export const SavedCodePage = () => {
                 </div>
               </div>
 
-              {/* Tags row */}
-              {active.tags.length > 0 && (
+              {(activeSnippet.tags ?? []).length > 0 && (
                 <div className="flex items-center gap-2 px-5 py-2 border-b border-border">
-                  {active.tags.map((t) => (
+                  {(activeSnippet.tags ?? []).map((t) => (
                     <span key={t} className="badge badge-default text-xs">{t}</span>
                   ))}
-                  <span className="ml-auto text-xs text-muted-foreground">{formatRelativeTime(active.savedAt)}</span>
+                  <span className="ml-auto text-xs text-muted-foreground">{formatRelativeTime(activeSnippet.savedAt)}</span>
                 </div>
               )}
 
-              {/* Code with line numbers */}
               <div className="flex-1 overflow-auto bg-[#0d1117]">
                 <table className="w-full border-collapse" style={{ fontFamily: "'JetBrains Mono','Fira Code',monospace", fontSize: '13px', lineHeight: '1.7' }}>
                   <tbody>
-                    {active.code.split('\n').map((line, i) => (
+                    {activeSnippet.code.split('\n').map((line, i) => (
                       <tr key={i} className="hover:bg-white/5">
                         <td className="select-none text-right pr-4 pl-5 text-[#4e4e4e] w-10 align-top text-xs">{i + 1}</td>
                         <td className="pr-6 align-top whitespace-pre text-[#e6edf3] text-sm">{line || '\u00A0'}</td>
@@ -302,10 +264,9 @@ export const SavedCodePage = () => {
                 </table>
               </div>
 
-              {/* Status bar */}
               <div className="flex items-center justify-between px-5 py-1.5 bg-[#007acc] text-white text-[10px]">
-                <span>{active.language}</span>
-                <span>{active.code.split('\n').length} lines</span>
+                <span>{activeSnippet.language}</span>
+                <span>{activeSnippet.code.split('\n').length} lines</span>
               </div>
             </>
           ) : (

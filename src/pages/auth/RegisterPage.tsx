@@ -167,7 +167,7 @@ export const RegisterPage: React.FC = () => {
                   {...register('mobile', {
                     required: 'Mobile number is required',
                     validate: (value) =>
-                      validatePhone(value) || 'Invalid phone number',
+                      validatePhone(value || '') || 'Invalid phone number',
                   })}
                 />
               </div>

@@ -49,23 +49,23 @@ export const NotificationsPage = () => {
   }, [user]);
 
   const markAsRead = async (id: string) => {
-    await api.patch(`/notifications/${id}`, { isRead: true });
+    await api.patch(`/notifications/${id}`, { read: true });
     setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
     );
   };
 
   const markAllRead = async () => {
-    const unread = notifications.filter((n) => !n.isRead);
-    await Promise.all(unread.map((n) => api.patch(`/notifications/${n.id}`, { isRead: true })));
-    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    const unread = notifications.filter((n) => !n.read);
+    await Promise.all(unread.map((n) => api.patch(`/notifications/${n.id}`, { read: true })));
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
 
   const filtered = notifications.filter((n) =>
-    filter === 'all' ? true : !n.isRead
+    filter === 'all' ? true : !n.read
   );
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
     <div className="space-y-6 animate-fade-in max-w-3xl mx-auto">
@@ -123,7 +123,7 @@ export const NotificationsPage = () => {
                 <div
                   key={notif.id}
                   className={`flex items-start gap-4 p-5 transition-colors cursor-pointer group ${
-                    !notif.isRead ? 'bg-primary/5 hover:bg-primary/10' : 'hover:bg-accent/40'
+                    !notif.read ? 'bg-primary/5 hover:bg-primary/10' : 'hover:bg-accent/40'
                   }`}
                   onClick={() => {
                     markAsRead(notif.id);
@@ -136,10 +136,10 @@ export const NotificationsPage = () => {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <p className={`text-sm font-medium ${!notif.isRead ? 'text-foreground' : 'text-foreground/80'}`}>
+                      <p className={`text-sm font-medium ${!notif.read ? 'text-foreground' : 'text-foreground/80'}`}>
                         {notif.title}
                       </p>
-                      {!notif.isRead && (
+                      {!notif.read && (
                         <div className="h-2 w-2 rounded-full bg-primary flex-shrink-0 mt-1.5" />
                       )}
                     </div>
@@ -147,7 +147,7 @@ export const NotificationsPage = () => {
                     <p className="text-xs text-muted-foreground mt-1.5">{formatRelativeTime(notif.createdAt)}</p>
                   </div>
 
-                  {!notif.isRead && (
+                  {!notif.read && (
                     <button
                       onClick={(e) => { e.stopPropagation(); markAsRead(notif.id); }}
                       className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-accent text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-all"

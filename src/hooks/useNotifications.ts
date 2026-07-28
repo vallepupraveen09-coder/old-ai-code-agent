@@ -23,7 +23,7 @@ export function useNotifications() {
 
 export function useUnreadCount() {
   const { data = [] } = useNotifications();
-  return data.filter((n) => !n.isRead).length;
+  return data.filter((n) => !n.read).length;
 }
 
 export function useMarkNotificationRead() {
@@ -31,7 +31,7 @@ export function useMarkNotificationRead() {
 
   return useMutation({
     mutationFn: async (id: string) => {
-      await api.patch(`/notifications/${id}`, { isRead: true });
+      await api.patch(`/notifications/${id}`, { read: true });
       return id;
     },
     onSuccess: () => {

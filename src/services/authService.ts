@@ -18,7 +18,9 @@ import { generateId, hashPassword } from '../lib/utils';
 export const authService = {
   // Login user
   async login(credentials: LoginCredentials): Promise<User> {
-    const { identifier, password, rememberMe } = credentials;
+    const identifier = (credentials as { identifier?: string }).identifier || credentials.email;
+    const password = credentials.password;
+    const rememberMe = (credentials as { rememberMe?: boolean }).rememberMe || credentials.remember;
 
     // Fetch users and search by username or email
     const [byUsername, byEmail] = await Promise.all([
@@ -50,7 +52,7 @@ export const authService = {
     }
 
     // Simulate password verification
-    const storedPassword = user.password;
+    const storedPassword = user.password || '';
     const isPasswordValid =
       storedPassword === password ||
       storedPassword === `hashed_password_${password.length * 42}` ||
@@ -98,7 +100,8 @@ export const authService = {
 
   // Login admin
   async loginAdmin(credentials: LoginCredentials): Promise<Admin> {
-    const { identifier, password } = credentials;
+    const identifier = (credentials as { identifier?: string }).identifier || credentials.email;
+    const password = credentials.password;
 
     const [byUsername, byEmail] = await Promise.all([
       api.get<Admin[]>(`/admins?username=${identifier}`),
@@ -178,6 +181,8 @@ export const authService = {
         notifications: true,
         emailNotifications: true,
       },
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
 
     const response = await api.post<User>('/users', newUser);
@@ -291,10 +296,11 @@ export const authService = {
     newPassword: string
   ): Promise<void> {
     const user = await api.get<User>(`/users/${userId}`);
+    const userPassword = user.data.password || '';
     const isValid =
-      user.data.password === currentPassword ||
-      hashPassword(currentPassword) === user.data.password ||
-      user.data.password.startsWith('hashed_');
+      userPassword === currentPassword ||
+      hashPassword(currentPassword) === userPassword ||
+      userPassword.startsWith('hashed_');
 
     if (!isValid) {
       throw new Error('Current password is incorrect');

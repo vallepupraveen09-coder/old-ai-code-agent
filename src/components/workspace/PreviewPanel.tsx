@@ -207,7 +207,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
       {/* Preview iframe */}
       <div className="flex-1 flex items-center justify-center p-4 overflow-auto">
-        {progress.stage === 'ready' && previewUrl ? (
+        {progress.stage === 'ready' && previewUrl && previewUrl.trim() ? (
           <div
             className="bg-white rounded-lg overflow-hidden transition-all duration-300"
             style={{
@@ -231,8 +231,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               ref={iframeRef}
               src={previewUrl}
               className="w-full h-[calc(100%-32px)] border-0"
-              sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
+              sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts allow-top-navigation allow-popups-to-escape-sandbox"
               title="Preview"
+              allow="camera; microphone; geolocation"
+              referrerPolicy="same-origin"
             />
           </div>
         ) : (
@@ -247,6 +249,12 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 <AlertCircle className="h-12 w-12 mx-auto mb-3 text-red-400" />
                 <p className="text-sm text-red-400 mb-2">Build failed</p>
                 <p className="text-xs opacity-70">{progress.message}</p>
+              </>
+            ) : progress.stage === 'ready' && !previewUrl ? (
+              <>
+                <AlertCircle className="h-12 w-12 mx-auto mb-3 text-yellow-400" />
+                <p className="text-sm text-yellow-400 mb-2">Preview URL missing</p>
+                <p className="text-xs opacity-70">Build completed but no preview URL was provided</p>
               </>
             ) : (
               <>

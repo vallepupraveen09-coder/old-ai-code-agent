@@ -28,7 +28,13 @@ export const AdminLoginPage: React.FC = () => {
     const loadingToast = toast.loading('Verifying admin credentials...');
 
     try {
-      const admin = await authService.loginAdmin(data);
+      // Map email field to identifier for auth service
+      const credentials = {
+        ...data,
+        identifier: data.email,
+        rememberMe: data.remember,
+      };
+      const admin = await authService.loginAdmin(credentials);
       setAdmin(admin);
       toast.success('Admin login successful!', { id: loadingToast });
       navigate(ROUTES.ADMIN_DASHBOARD);
@@ -83,8 +89,8 @@ export const AdminLoginPage: React.FC = () => {
                 label="Admin Username or Email"
                 placeholder="admin"
                 autoComplete="username"
-                error={errors.identifier?.message}
-                {...register('identifier', {
+                error={errors.email?.message}
+                {...register('email', {
                   required: 'Username or email is required',
                 })}
               />

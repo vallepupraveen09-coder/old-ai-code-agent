@@ -4,9 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\" \"npm run dev:build\"",
     "dev:client": "vite",
     "dev:server": "json-server --watch db.json --port 3001",
+    "dev:build": "node buildServer.cjs",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "server": "json-server --watch db.json --port 3001"
